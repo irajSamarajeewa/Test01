@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Glamour By Anu</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use the 'Inter' font and a custom color palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // NEW PRIMARY COLOR: Dark Green for a luxurious feel
+                        'primary-green': '#004d40', 
+                        // SECONDARY COLOR: Gold accent
+                        'secondary-gold': '#D4AF37', 
+                        'deep-charcoal': '#1f2937', // Dark background for contrast
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom CSS for the hero section background image */
+        .hero-background {
+            /* Placeholder adjusted for better contrast with the new dark green theme */
+            background-image: url('/images/hero.webp');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Smooth scrolling for single-page navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes pulse {
+                            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+                            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+                            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+                        }
+     .whatsapp-pulse {
+        animation: pulse 2s infinite;
+}
+
+.snow-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.snow {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 40px 70px, white, transparent),
+    radial-gradient(1px 1px at 90px 40px, white, transparent),
+    radial-gradient(1.5px 1.5px at 130px 80px, white, transparent),
+    radial-gradient(2px 2px at 160px 120px, white, transparent);
+  background-size: 200px 200px;
+  animation: snow-fall 10s linear infinite;
+  opacity: 0.8;
+}
+
+.snow:nth-child(2) {
+  animation-duration: 15s;
+  opacity: 0.5;
+}
+
+.snow:nth-child(3) {
+  animation-duration: 20s;
+  opacity: 0.3;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+    </style>
+
+</head>
+
+
+<body class="font-sans text-deep-charcoal bg-gray-50">
+    <!-- Header & Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <!-- Logo/Brand -->
+            <a href="#home" class="text-2xl font-bold tracking-tight text-primary-green transition duration-300 hover:text-secondary-gold">
+                Salon Glamour <span class="text-secondary-gold">By Anu</span>
+            </a>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-lg font-medium text-deep-charcoal hover:text-primary-green transition duration-300">Home</a>
+                <a href="#gallery" class="text-lg font-medium text-deep-charcoal hover:text-primary-green transition duration-300">Gallery</a>
+                <a href="#about" class="text-lg font-medium text-deep-charcoal hover:text-primary-green transition duration-300">About</a>
+                <a href="#contact" class="text-lg font-medium text-deep-charcoal hover:text-primary-green transition duration-300">Contact Us</a>
+            </nav>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-deep-charcoal hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-green" aria-label="Toggle menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <nav class="flex flex-col space-y-2 p-4">
+                <a href="#home" class="text-base font-medium text-deep-charcoal hover:bg-primary-green hover:text-white p-2 rounded-lg transition duration-300">Home</a>
+                <a href="#gallery" class="text-base font-medium text-deep-charcoal hover:bg-primary-green hover:text-white p-2 rounded-lg transition duration-300">Gallery</a>
+                <a href="#about" class="text-base font-medium text-deep-charcoal hover:bg-primary-green hover:text-white p-2 rounded-lg transition duration-300">About</a>
+                <a href="#contact" class="text-base font-medium text-deep-charcoal hover:bg-primary-green hover:text-white p-2 rounded-lg transition duration-300">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section (Hero) -->
+        <section id="home" class="hero-background h-[90vh] flex items-center justify-center text-center relative">
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+            <div class="relative max-w-4xl p-6 rounded-xl backdrop-blur-sm bg-white/20 shadow-2xl">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-4">
+                    Your Sanctuary of Beauty
+                </h1>
+                <p class="text-xl sm:text-2xl text-white mb-8 font-light">
+                    Experience the ultimate in beauty, precision, and personal care.
+                </p>
+                <!-- Changed button color to primary-green -->
+                <a href="#contact" class="inline-block px-8 py-3 text-lg font-semibold rounded-full bg-secondary-gold text-white shadow-xl hover:bg-secondary-green hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                    Book Your Appointment
+                </a>
+            </div>
+    </section>
+
+    <!-- Our Services-->
+    <section id="services" class="py-16 sm:py-24 bg-white">
+         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Heading (MATCHED STYLE) -->
+        <h2 class="text-4xl font-bold text-center mb-12 text-deep-charcoal border-b-4 border-primary-green inline-block pb-1">
+            Our Signature Services
+        </h2>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-12">
+
+            <!-- Service Card 1 -->
+            <div class="bg-gray-50 p-8 rounded-2xl shadow-xl border border-gray-100 hover:shadow-2xl transition duration-300">
+                <h3 class="text-2xl font-semibold text-primary-green mb-4">
+                    Hair Styling
+                </h3>
+                <p class="text-gray-600 mb-5">
+                    From precision cuts to modern balayage, our expert stylists craft looks tailored just for you.
+                </p>
+                <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                    <li>Custom Color Treatments</li>
+                    <li>Precision Haircuts</li>
+                    <li>Deep Conditioning</li>
+                </ul>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="bg-gray-50 p-8 rounded-2xl shadow-xl border border-gray-100 hover:shadow-2xl transition duration-300">
+                <h3 class="text-2xl font-semibold text-primary-green mb-4">
+                    Nail Care
+                </h3>
+                <p class="text-gray-600 mb-5">
+                    Indulge in luxurious manicures and pedicures designed for elegance and long-lasting beauty.
+                </p>
+                <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                    <li>Spa Pedicure</li>
+                    <li>Gel & Dip Manicure</li>
+                    <li>Custom Nail Art</li>
+                </ul>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="bg-gray-50 p-8 rounded-2xl shadow-xl border border-gray-100 hover:shadow-2xl transition duration-300">
+                <h3 class="text-2xl font-semibold text-primary-green mb-4">
+                    Relaxing Spa
+                </h3>
+                <p class="text-gray-600 mb-5">
+                    Restore your body and mind with soothing spa treatments in a serene environment.
+                </p>
+                <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                    <li>Swedish Massage</li>
+                    <li>Hydrating Facials</li>
+                    <li>Waxing Services</li>
+                </ul>
+             </div>
+
+            </div>
+        </div>
+    </section>
+
+
+        <!-- About Section -->
+        <section id="about" class="py-16 sm:py-24 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-deep-charcoal border-b-4 border-primary-green inline-block pb-1">About Anu & Our Philosophy</h2>
+
+                <div class="flex flex-col lg:flex-row items-center lg:space-x-12">
+                    <div class="lg:w-1/3 mb-8 lg:mb-0">
+                        <img src="./images/nanda.jpg" alt="A professional portrait of Anu, the salon owner" class="w-full h-auto rounded-full object-cover shadow-2xl border-8 border-white">
+                    </div>
+
+                    <!-- Text Content -->
+                    <div class="lg:w-2/3 space-y-6 text-lg">
+                        <p class="text-primary-green font-semibold text-2xl">
+                            "Beauty is not about Perfection, but about Embracing your Unique, Radiant Self."
+                        </p>
+                        <p>
+                            Welcome to Salon Glamour By Anu, where passion meets precision. Founded by Anusha, a leading stylist with over a decade of experience in premium beauty services, our salon is built on the philosophy that true glamour comes from confidence and personalized care.
+                        </p>
+                        <p>
+                            We specialize in everything from Cutting-Edge Hair Transformations and Luxurious Bridal Makeup to Relaxing Spa Treatments and Meticulous nail care. Our team uses only the highest quality, ethically sourced products to ensure exceptional results every time. At Salon Glamour by Anu, We don't just offer services; we craft Experiences that leave you feeling Refreshed, Rejuvenated, and Absolutely Radiant.
+                        </p>
+                        <p class="font-semibold text-primary-green">
+                            Come in, Relax, and let us Elevate your Style.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact" class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-deep-charcoal border-b-4 border-primary-green inline-block pb-1">Contact Us</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                   <form action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="2bb04fae-f03c-4fed-85d1-20564f24bf97">
+                            <input type="hidden" name="subject" value="New Submission from salonglamourbyanu.lk">
+                            <input type="hidden" name="from_name" value="Salon Glamour by Anu">
+                            <input type="hidden" name="replyto" value="customer@example.com">
+                            <div class="mb-4">
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+
+                                <input type="text" name="Name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green transition duration-150" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="number" class="block text-sm font-medium text-gray-700 mb-1">Contact Number</label> 
+
+                                <input type="number" name="Contact Number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green transition duration-150" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+
+                                <input type="email" name="Email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green transition duration-150" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message / Appointment Request</label>
+
+                                <textarea name="Message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green transition duration-150" required></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full px-6 py-3 text-lg font-semibold rounded-full bg-secondary-gold text-white shadow-lg hover:bg-primary-green transition duration-300 transform hover:scale-[1.01]">
+                            Submit Request </button>
+                    </form>
+   
+
+                    <!-- Contact Details & Map -->
+                    <div class="lg:order-1 space-y-8">
+                        <!-- Location & Map -->
+                        <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100">
+                            <h3 class="text-2xl font-semibold mb-4 text-primary-green">Find Us</h3>
+                            <p class="mb-4 text-deep-charcoal">
+                                Salon Glamour By Anu<br>
+                                No.139 St.Michael's Road, Colombo 03.
+                            </p>
+                            <div class="relative w-full h-72 rounded-xl overflow-hidden shadow-inner mt-4">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3336.7730568344996!2d79.85024857410056!3d6.913742618507299!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259f5d332b765%3A0xa7e197ff1bfd8839!2sSalon%20glamour%20by%20Anu!5e1!3m2!1sen!2slk!4v1764868961970!5m2!1sen!2slk"
+                                    class="w-full h-full border-none"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                ></iframe>
+                            </div>
+                        </div>
+        </section>
+
+        
+    </main> 
+    <!-- Contact Section footer -->
+    <section id="contact" class="py-10 bg-primary-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-4">Ready to Shine?</h2>
+            <p class="text-xl text-gray-300 mb-8">Book your appointment today and start your transformation.</p>
+            <a id="booking" href="#" class="bg-secondary-gold text-white text-xl px-10 py-4 rounded-full font-bold hover:bg-secondary-gold transition duration-300 shadow-xl transform hover:scale-105 inline-block">
+                Schedule Your Visit
+            </a>
+        </div>
+    </section>
+
+
+    <a href="https://wa.me/94762167788" target="_blank"
+  class="fixed bottom-6 right-6 bg-green-500 text-white p-3 rounded-full shadow-xl whatsapp-pulse">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+    width="36" height="36" fill="currentColor">
+    <path d="M12.04 2C6.58 2 2.12 6.47 2.12 11.92c0 2.09.55 4.05 1.5 5.77L2 22l4.45-1.62a9.9 9.9 0 0 0 5.6 1.74c5.45 0 9.92-4.47 9.92-9.92C21.97 6.47 17.5 2 12.04 2z"/>
+  </svg>
+    </a>
+
+    <!-- Social Connect Section -->
+    <section class="bg-primary-green pt-0 pb-6">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+
+    <h3 class="text-2xl font-semibold text-white mb-6">
+      Connect With Us
+    </h3>
+
+    <div class="flex justify-center gap-8">
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/94762167788" target="_blank"
+         class="group bg-white/10 hover:bg-secondary-gold p-4 rounded-full transition">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             class="w-8 h-8 text-white group-hover:text-primary-green fill-current">
+          <path d="M12.04 2C6.58 2 2.12 6.47 2.12 11.92c0 2.09.55 4.05 1.5 5.77L2 22l4.45-1.62a9.9 9.9 0 0 0 5.6 1.74c5.45 0 9.92-4.47 9.92-9.92C21.97 6.47 17.5 2 12.04 2z"/>
+        </svg>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/salon_glamour_by_anu/" target="_blank"
+         class="group bg-white/10 hover:bg-secondary-gold p-4 rounded-full transition">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             class="w-8 h-8 text-white group-hover:text-primary-green fill-current">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 .001 10.001A5 5 0 0 0 12 7zm6.5-.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+        </svg>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://facebook.com/YOUR_PAGE" target="_blank"
+         class="group bg-white/10 hover:bg-secondary-gold p-4 rounded-full transition">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             class="w-8 h-8 text-white group-hover:text-primary-green fill-current">
+          <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.3 0-1.7.8-1.7 1.6V12H16l-.5 3h-2.5v7A10 10 0 0 0 22 12z"/>
+        </svg>
+      </a>
+
+    </div>
+  </div>
+    </section>
+
+
+    <!-- Footer -->
+   <footer class="bg-[#0b1f1c] text-gray-400 pt-6 pb-3">
+     <div class="max-w-7xl mx-auto px-4 text-center">
+
+        <h4 class="text-xl font-semibold text-white mb-3">
+      Salon Glamour <span class="text-secondary-gold">By Anu</span>
+        </h4>
+
+     <p class="mb-4">
+      No.139 St. Michael's Road, Colombo 03<br>
+        <a href="tel:+94762167788" class="hover:text-secondary-gold transition">
+        +94 76 216 7788
+         </a>
+        </p>
+
+        <p class="text-sm text-gray-500 mb-6">
+        Open Daily • 9:00 AM – 7:00 PM
+        </p>
+
+        <div class="border-t border-white/10 pt-6 text-sm text-gray-500">
+        © 2026 Salon Glamour By Anu. All Rights Reserved. <br>
+        Created by ❤️ <a href="#">Syndicate IT Solutions.</a>
+     </div>
+
+        </div>
+    </footer>
+
+   <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = mobileMenu.querySelectorAll('a');
+
+            // Function to toggle menu visibility
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Function to close menu after clicking a link (important for single-page apps)
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Log the Firebase configuration in case a database is used later
+        if (typeof setLogLevel !== 'undefined') {
+            setLogLevel('Debug');
+        }
+    </script>
+
+ <div class="snow-overlay">
+  <div class="snow"></div>
+  <div class="snow"></div>
+  <div class="snow"></div>
+</div>
+
+</body>
+</html>

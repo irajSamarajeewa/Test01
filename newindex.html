@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow & Glamour Salon | Book Now</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inter font and a clean background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf8f6; /* Soft off-white/blush background */
+        }
+        .bg-gradient-to-r{
+            min-height: 87vh;
+        }
+        /* Custom styles for the floating buttons (Integrated from previous version) */
+        .floating-button {
+            position: fixed;
+            bottom: 1.5rem; /* Equivalent to bottom-6 or bottom-4 in Tailwind */
+            padding: 0.75rem; /* Equivalent to p-3 */
+            border-radius: 9999px; /* rounded-full */
+            box-shadow: 0 10px 15px -3px rgba(0, 0,0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+            transition: all 300ms ease-in-out;
+            cursor: pointer;
+            z-index: 100; /* Ensure it stays on top */
+        }
+        .scroll-to-top {
+            background-color: #6366f1; /* Indigo-600 */
+            color: white;
+            left: 1rem; /* Equivalent to left-4 */
+            opacity: 0;
+            transform: scale(0);
+        }
+        .scroll-to-top:hover {
+            background-color: #4f46e5; /* Indigo-700 */
+        }
+        .whatsapp-button {
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
+            right: 1rem; /* Equivalent to right-4 */
+        }
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+        }
+        .icon {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="text-3xl font-bold text-pink-500 tracking-wider">
+                    Salon Glamour by Anu
+                </a>
+                <nav class="hidden md:flex space-x-8 text-gray-600 font-medium">
+                    <a href="#services" class="hover:text-pink-600 transition duration-150">Services</a>
+                    <a href="#about" class="hover:text-pink-600 transition duration-150">About Us</a>
+                    <a href="#team" class="hover:text-pink-600 transition duration-150">Photos</a>
+                    <a href="#contact" class="hover:text-pink-600 transition duration-150">Contact</a>
+                </nav>
+                <a href="#booking" class="bg-pink-500 text-white px-5 py-2 rounded-full font-semibold hover:bg-pink-600 transition duration-300 shadow-lg hidden sm:block">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-pink-50 to-indigo-50 pt-20 pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-6xl font-extrabold text-gray-800 mb-6 leading-tight">
+                Your Sanctuary of Beauty
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Discover personalized hair, nail, and spa treatments delivered by expert stylists in a tranquil, luxurious environment.
+            </p>
+            <a href="#services" class="bg-pink-500 text-white text-lg px-8 py-3 rounded-full font-bold hover:bg-pink-600 transition duration-300 shadow-xl transform hover:scale-105 inline-block">
+                Explore Services
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+     <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Our Signature Services</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-pink-50 p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300">
+                    <h3 class="text-2xl font-semibold text-pink-600 mb-3">Hair Styling</h3>
+                    <p class="text-gray-600 mb-4">From classic cuts to modern balayage, our color specialists use only the finest products to achieve your perfect look.</p>
+                    <ul class="text-sm text-gray-500 space-y-1 list-disc list-inside">
+                        <li>Custom Color</li>
+                        <li>Precision Haircuts</li>
+                        <li>Deep Conditioning</li>
+                    </ul>
+                </div>
+                <!-- Service Card 2 -->
+                <div class="bg-indigo-50 p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300">
+                    <h3 class="text-2xl font-semibold text-indigo-600 mb-3">Nail Care</h3>
+                    <p class="text-gray-600 mb-4">Indulge in our luxurious manicures and pedicures, complete with long-lasting gel and acrylic options.</p>
+                    <ul class="text-sm text-gray-500 space-y-1 list-disc list-inside">
+                        <li>Spa Pedicure</li>
+                        <li>Gel/Dip Manicure</li>
+                        <li>Nail Art & Design</li>
+                    </ul>
+                </div>
+                <!-- Service Card 3 -->
+                <div class="bg-red-50 p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300">
+                    <h3 class="text-2xl font-semibold text-red-600 mb-3">Relaxing Spa</h3>
+                    <p class="text-gray-600 mb-4">Escape the everyday with our selection of massages, facials, and body treatments designed for total rejuvenation.</p>
+                    <ul class="text-sm text-gray-500 space-y-1 list-disc list-inside">
+                        <li>Swedish Massage</li>
+                        <li>Hydrating Facial</li>
+                        <li>Waxing Services</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+     </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-fcf8f6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:space-x-12 items-center">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">Experience the Difference</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Founded in 2010, Glow & Glamour was built on the philosophy that beauty is wellness. We believe in creating a comfortable, judgment-free space where you can relax, recharge, and leave feeling confident and beautiful. Our team is constantly training on the latest techniques and trends.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed font-medium">
+                        Quality products, expert hands, and a warm atmosphere—that's the Glow & Glamour promise.
+                    </p>
+                </div>
+                <div class="md:w-1/2 mt-8 md:mt-0">
+                    <!-- Placeholder image for visual appeal -->
+                    <img src="" alt="Relaxing Salon Interior" class="w-full h-auto rounded-xl shadow-2xl object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section (Placeholder to ensure more scrolling) -->
+    <section id="team" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Meet Our Expert Team</h2>
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <img src="https://placehold.co/150x150/f0abfc/1e40af?text=Sarah" alt="Team Member Sarah" class="rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-semibold text-gray-800">Sarah K.</h3>
+                    <p class="text-pink-600 text-sm">Lead Stylist (Hair)</p>
+                </div>
+                <div class="p-4">
+                    <img src="https://placehold.co/150x150/f0abfc/1e40af?text=Jake" alt="Team Member Jake" class="rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-semibold text-gray-800">Jake R.</h3>
+                    <p class="text-pink-600 text-sm">Aesthetician (Spa)</p>
+                </div>
+                <div class="p-4">
+                    <img src="https://placehold.co/150x150/f0abfc/1e40af?text=Lisa" alt="Team Member Lisa" class="rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-semibold text-gray-800">Lisa M.</h3>
+                    <p class="text-pink-600 text-sm">Nail Technician</p>
+                </div>
+                <div class="p-4">
+                    <img src="https://placehold.co/150x150/f0abfc/1e40af?text=Chris" alt="Team Member Chris" class="rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-semibold text-gray-800">Chris A.</h3>
+                    <p class="text-pink-600 text-sm">Barber & Stylist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Booking Section -->
+    <section id="contact" class="py-20 bg-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-4">Ready to Shine?</h2>
+            <p class="text-xl text-gray-300 mb-8">Book your appointment today and start your transformation.</p>
+            <a id="booking" href="#" class="bg-pink-500 text-white text-xl px-10 py-4 rounded-full font-bold hover:bg-pink-600 transition duration-300 shadow-xl transform hover:scale-105 inline-block">
+                Schedule Your Visit
+            </a>
+            <div class="mt-12 text-gray-400">
+                <p>123 Beauty Lane, Metropolis | (555) 123-4567 | info@glowandglamour.com</p>
+                <p class="mt-2">Mon - Fri: 9am - 7pm | Sat: 10am - 5pm</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6 text-center text-gray-500 text-sm">
+        <p>&copy; 2024 Glow & Glamour Salon. All rights reserved.</p>
+    </footer>
+
+
+    <!-- FLOATING BUTTONS START HERE -->
+
+    <!-- 1. Scroll to Top Floating Button (Left Side) -->
+    <button id="scrollToTopBtn" class="floating-button scroll-to-top" onclick="scrollToTop()">
+        <!-- Up Arrow SVG Icon -->
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- 2. WhatsApp Floating Button (Right Side) -->
+    <a href="https://wa.me/911234567890?text=Hello!%20I%20would%20like%20to%20book%20an%20appointment%20at%20Glow%20%26%20Glamour." target="_blank" class="floating-button whatsapp-button">
+        <!-- WhatsApp SVG Icon (Simplified) -->
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.039 2C6.582 2 2.115 6.467 2.115 11.924C2.115 14.07 2.768 16.037 3.844 17.653L2.57 22.067L7.147 20.814C8.683 21.655 10.373 22.112 12.039 22.112C17.496 22.112 21.963 17.645 21.963 12.188C21.963 6.731 17.496 2.264 12.039 2.264V2ZM17.13 15.935C16.892 16.382 16.143 16.635 15.69 16.711C15.247 16.787 14.654 16.787 13.974 16.591C13.212 16.395 12.189 16.035 11.026 14.974C10.082 14.09 9.387 12.926 9.172 12.333C8.958 11.74 9.143 11.458 9.294 11.307C9.429 11.171 9.58 11.063 9.716 10.867C9.852 10.671 9.882 10.457 9.99 10.261C10.098 10.047 10.047 9.833 9.99 9.619C9.932 9.405 9.485 8.397 9.256 7.95C9.027 7.503 8.799 7.561 8.603 7.561C8.428 7.561 8.214 7.532 7.975 7.532C7.737 7.532 7.397 7.618 7.057 7.978C6.717 8.338 6.096 8.911 6.096 10.198C6.096 11.485 6.989 12.721 7.076 12.829C7.163 12.937 8.73 15.347 11.09 16.304C13.297 17.208 14.167 17.16 14.778 17.072C15.541 16.955 16.143 16.563 16.372 16.324C16.6 16.086 16.796 15.999 17.009 15.552C17.223 15.105 17.223 14.724 16.985 14.509C16.747 14.295 16.397 14.197 16.047 14.062C15.697 13.927 15.316 13.752 14.869 13.628C14.733 13.57 14.471 13.502 14.208 13.842C13.945 14.182 13.342 15.013 13.114 15.227C12.885 15.441 12.709 15.47 12.471 15.353C12.233 15.236 11.47 14.974 10.516 14.07C9.753 13.348 9.227 12.444 9.076 12.182C8.925 11.919 8.799 11.832 8.585 11.832C8.41 11.832 8.163 11.859 7.95 11.859C7.737 11.859 7.424 11.917 7.185 12.268C6.947 12.618 6.303 13.208 6.303 14.495C6.303 15.782 7.197 16.897 7.284 17.005C7.371 17.113 8.878 18.423 11.148 19.349C13.567 20.357 15.474 20.27 16.143 20.182C16.777 20.095 17.962 19.569 18.234 18.892C18.506 18.215 18.506 17.653 18.42 17.488C18.332 17.323 17.458 16.086 17.13 15.935Z" />
+        </svg>
+    </a>
+
+    <!-- FLOATING BUTTONS END HERE -->
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        const scrollThreshold = 300; // Show button after scrolling 300px
+
+        /**
+         * Smoothly scrolls the document body to the top.
+         */
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        /**
+         * Toggles the visibility of the "Scroll to Top" button based on scroll position.
+         */
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > scrollThreshold) {
+                // Show the button (fade in and scale up)
+                scrollToTopBtn.classList.remove('opacity-0', 'scale-0');
+                scrollToTopBtn.classList.add('opacity-100', 'scale-100');
+            } else {
+                // Hide the button (fade out and scale down)
+                scrollToTopBtn.classList.remove('opacity-100', 'scale-100');
+                scrollToTopBtn.classList.add('opacity-0', 'scale-0');
+            }
+        });
+
+        // Initialize button state on page load in case the user reloads while scrolled down
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.scrollY > scrollThreshold) {
+                scrollToTopBtn.classList.remove('opacity-0', 'scale-0');
+                scrollToTopBtn.classList.add('opacity-100', 'scale-100');
+            }
+        });
+    </script>
+</body>
+</html>

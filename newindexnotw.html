@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input{
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <form action="https://api.web3forms.com/submit" method="POST">
+
+    <!-- REQUIRED: Your Access key here. Don't worry this can be public -->
+    <!-- Create your Access key here: https://web3forms.com/ -->
+    <!-- <input type="hidden" name="apikey" value="YOUR_ACCESS_KEY_HERE"> -->
+    <input type="hidden" name="access_key" value="2bb04fae-f03c-4fed-85d1-20564f24bf97">
+
+    <!-- Optional: Can be type="hidden" or type="text" for subject -->
+    <input type="hidden" name="subject" value="New Submission from salonglamourbyanu.lk">
+  
+    <!-- Optional: From Name you want to see in the email
+          Default is "Notifications". you can overwrite here -->
+    <input type="hidden" name="from_name" value="Salon Glamour by Anu">
+  
+
+    <!-- Optional: default replyto will be "email" (if available), 
+         you may overwrite here -->
+    <input type="hidden" name="replyto" value="customer@example.com">
+
+    <!-- Custom Form Data: 
+     Then you can include your own form data you wish to receive in email. -->
+    <input type="email" name="email" required>
+    <input type="text" name="First Name" required>
+    <input type="number" name="Phone Number" required>
+    <textarea name="message" cols="30" rows="10" required></textarea>
+
+    <button type="submit">Submit Form</button>
+
+</form>
+
+
+
+
+<form action="https://api.web3forms.com/submit" method="POST">
+    
+    <input type="hidden" name="access_key" value="2bb04fae-f03c-4fed-85d1-20564f24bf97">
+    <input type="hidden" name="subject" value="New Submission from salonglamourbyanu.lk">
+    <input type="hidden" name="from_name" value="Salon Glamour by Anu">
+    <input type="hidden" name="replyto" value="customer@example.com">
+    <div class="mb-4">
+    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+    <input type="text" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green transition duration-150" required>
+    </div>
+    <div class="mb-4">
+    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+    <!-- Changed focus ring/border color to primary-green -->
+    <input type="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green transition duration-150" required>
+    </div>
+    <div class="mb-6">
+    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message / Appointment Request</label>
+    <!-- Changed focus ring/border color to primary-green -->
+    <textarea name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green transition duration-150" required></textarea>
+    </div>
+    <!-- Button retains gold background, but primary-green is a nice alternative too.--> 
+    <button type="submit" class="w-full px-6 py-3 text-lg font-semibold rounded-full bg-secondary-gold text-white shadow-lg hover:bg-primary-green transition duration-300 transform hover:scale-[1.01]">-->
+        Submit Request
+     </button>
+ </form>
+</body>
+</html>
